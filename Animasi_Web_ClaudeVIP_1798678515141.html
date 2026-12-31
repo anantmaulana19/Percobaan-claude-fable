@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPS Adventure 3D — Misi Nusantara SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--card:rgba(255,255,255,0.07);--line:rgba(255,255,255,0.18);--txt:#f1f5f9;--muted:#94a3b8}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--txt);min-height:100vh;background:linear-gradient(160deg,#0f172a,#1e1b4b 55%,#312e81);background-attachment:fixed;overflow-x:hidden;transition:background .5s}
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:30px 30px;z-index:0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(15,23,42,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px}
+.logo b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1c1917;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px;color:var(--muted)}
+.pill b{color:#fbbf24}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 80px;position:relative;z-index:2}
+.tag{display:inline-block;background:linear-gradient(90deg,#fbbf24,#ec4899);color:#1c1917;font-weight:900;padding:6px 12px;border-radius:999px;font-size:11px;letter-spacing:.4px}
+h1{font-family:'Fredoka',sans-serif;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:12px 0 6px}
+h1 span{color:#fbbf24}
+.sub{color:#cbd5e1;line-height:1.6;max-width:600px}
+.mascot{border:1px solid var(--line);border-radius:24px;padding:18px;background:rgba(255,255,255,.04);text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:float 3.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:14px;transition:.2s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,#fbbf24,#ec4899);color:#1c1917;padding:12px 20px;font-size:15px;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);padding:10px 16px;font-size:14px}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(10px);box-shadow:0 18px 36px rgba(0,0,0,.3);transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#fbbf24}
+.card h3{font-family:'Fredoka',sans-serif;font-size:17px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.5}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:10px;box-shadow:0 8px 16px rgba(0,0,0,.4)}
+.gameHead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.qtext{font-family:'Fredoka',sans-serif;font-size:clamp(18px,3vw,24px);font-weight:700;line-height:1.5;margin:12px 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:rgba(255,255,255,.06);color:var(--txt);border:2px solid var(--line);border-radius:16px;padding:15px;text-align:left;font-weight:700;line-height:1.45;transition:.2s}
+.opt:hover{transform:translateY(-2px);border-color:#fbbf24}
+.opt.ok{background:#22c55e;color:#064e3b;border-color:#86efac}
+.opt.bad{background:#ef4444;color:#450a0a;border-color:#fecaca}
+.opt:disabled{opacity:.85;cursor:default}
+.feedback{margin-top:14px;padding:14px;border-radius:16px;line-height:1.6;display:none}
+.feedback.ok{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45)}
+.feedback.no{background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.45)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hint{margin-top:10px;background:rgba(251,191,36,.15);border:1px dashed #fbbf24;padding:12px;border-radius:14px;color:#fde047;line-height:1.5;display:none}
+.progressBar{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:8px 0;border:1px solid var(--line)}
+.progressBar>div{height:100%;background:linear-gradient(90deg,#fbbf24,#ec4899);width:0%;transition:.5s}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.75);display:none;place-items:center;z-index:100;padding:16px}
+.modal.show{display:grid}
+.modalCard{background:linear-gradient(160deg,#1e293b,#0f172a);border:2px solid #fbbf24;border-radius:28px;padding:28px;max-width:540px;width:100%;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:pop .35s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.big{font-family:'Fredoka',sans-serif;font-size:48px;color:#fbbf24}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;color:var(--muted)}
+th{color:#fbbf24}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;overflow-x:auto;margin-top:12px}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:768px){.grid3,.grid2,.grid4{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header>
+ <div class="logo"><b>◎</b>IPS ADVENTURE 3D</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <span class="pill">★ <b id="ptsTop">0</b></span>
+  <span class="pill">🏅 <b id="badgeTop">Pemula</b></span>
+  <button class="pill ghost" onclick="showLogs()">📊 Data Akses</button>
+  <button class="pill ghost" onclick="openTeacher()">👨‍🏫 Guru</button>
+ </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="modal" id="modal"><div class="modalCard" id="modalCard"></div></div>
+
+<script>
+/* ================= STATE ================= */
+const ST={cls:7,bab:0,game:null,profile:JSON.parse(localStorage.getItem("mpi_profil")||"null")};
+let pts=+localStorage.getItem("mpi_pts")||0;
+let done=new Set(JSON.parse(localStorage.getItem("mpi_done")||"[]"));
+let logs=JSON.parse(localStorage.getItem("mpi_logs")||"[]");
+let banks=JSON.parse(localStorage.getItem("mpi_banks")||"{}");
+
+function save(){localStorage.setItem("mpi_pts",pts);localStorage.setItem("mpi_done",JSON.stringify([...done]));localStorage.setItem("mpi_logs",JSON.stringify(logs.slice(0,300)));localStorage.setItem("mpi_banks",JSON.stringify(banks));$("#ptsTop").textContent=pts;$("#badgeTop").textContent=pts>=1200?"Legenda":pts>=700?"Elite":pts>=300?"Ahli":"Pemula";}
+function log(aksi,skor=""){logs.unshift({w:new Date().toLocaleString("id-ID"),nama:ST.profile?ST.profile.nama:"(belum login)",kelas:ST.profile?ST.profile.kelas:"-",sekolah:ST.profile?ST.profile.sekolah:"-",aksi,skor,kls:ST.cls,bab:chap().title||"-"});save();}
+function chap(){return CH[ST.cls][ST.bab];}
+function key(){return ST.cls+"-"+ST.bab;}
+function bank(){
+ if(!banks[key()]||banks[key()].length<10) banks[key()]=genBank(chap());
+ save();
+ return banks[key()];
+}
+function theme(t){document.documentElement.style.setProperty("--th",t.a);document.body.style.background=`linear-gradient(160deg,${t.a},${t.b} 60%,#0b102e)`;}
+
+/* ================= AUDIO ================= */
+let AC;function au(){if(!AC)AC=new(AudioContext||webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function beep(f,d=.1,t="sine",v=.12){try{const c=au(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+const sClk=()=>beep(800,.06,"triangle",.1);
+const sOk=()=>{beep(660,.15);setTimeout(()=>beep(990,.25),120);};
+const sBad=()=>beep(150,.35,"sawtooth",.1);
+const sSpin=()=>beep(400,.5,"sawtooth",.06);
+
+/* ================= CONFETTI ================= */
+function conf(){
+ const cv=$("#confetti"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+ const cols=["#fbbf24","#ec4899","#22c55e","#38bdf8","#fff","#f59e0b"];const ps=Array.from({length:120},()=>({x:Math.random()*cv.width,y:-30,s:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],vx:-2+Math.random()*4,vy:3+Math.random()*5,r:Math.random()*6.28,vr:-.2+Math.random()*.4}));
+ let t0=performance.now();(function anim(t){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.5);x.restore()});if(t-t0<1500)requestAnimationFrame(anim);else x.clearRect(0,0,cv.width,cv.height)})(t0);
+}
+
+/* ================= DATA ================= */
+const THEME={geo:{a:"#0f766e",b:"#022c22",icon:"🌊",nm:"Geografi"},sej:{a:"#78350f",b:"#451a03",icon:"🏛️",nm:"Sejarah"},ekon:{a:"#166534",b:"#022c22",icon:"💰",nm:"Ekonomi"},sos:{a:"#6d28d9",b:"#2e1065",icon:"👥",nm:"Sosiologi"}};
+function CH(c){
+ const base=[
+  {title:"Peta & Lingkungan",subj:"geo",obj:"Membaca peta, mengetahui garis lintang bujur, dan mengenal kondisi geografis tempat tinggal.",k:"Di kampungmu ada banjir setiap musim hujan. Kamu harus membuat denah evakuasi aman untuk warga.",t:[["Garis Lintang","Garis khayal yang membagi bumi dari utara ke selatan"],["Garis Bujur","Garis khayal yang membagi bumi dari barat ke timur"],["Skala Peta","Perbandingan jarak pada peta dengan jarak sebenarnya"],["Dataran Rendah","Wilayah ketinggian rendah, biasanya dekat pantai"],["Dataran Tinggi","Wilayah berbukit atau bergunung, udara lebih sejuk"],["Sungai","Aliran air alami dari hulu ke muara"],["Iklim","Kondisi cuaca rata-rata dalam waktu panjang di suatu daerah"],["Cuaca","Keadaan udara dalam waktu singkat di tempat tertentu"],["Sumber Daya Alam","Segala sesuatu dari alam yang dimanfaatkan manusia"],["Peta Tematik","Peta yang menyoroti satu tema tertentu, seperti kepadatan penduduk"]]},
+  {title:"Keluarga & Sejarah",subj:"sej",obj:"Memahami silsilah keluarga, sumber sejarah, dan peristiwa penting dalam kehidupan awal.",k:"Nenekmu bercerita tentang perjuangan tua-tua ketika masih kolonial. Kamu mencatatnya sebagai sumber sejarah lisan.",t:[["Silsilah","Grafik yang menunjukkan keturunan keluarga dari satu generasi ke generasi berikutnya"],["Sumber Sejarah Lisan","Informasi sejarah yang diterima dari orang-orang yang mengalami peristiwa sendiri"],["Arsitektur Kolonial","Gaya bangunan abad 19-20 yang dibangun oleh penjajah Eropa"],["Peristiwa Penting","Kejadian yang berdampak besar terhadap perubahan masyarakat"],["Kerajaan Nusantara","Kesatuan Politik di Indonesia sebelum era kolonial"],["Gorisah","Cerita lisan yang menjelaskan asal-usul sesuatu"],["Peninggalan Purba","Benda atau struktur dari masa lalu yang menjadi saksi sejarah"],["Proklamasi","Pernyataan kemerdekaan bangsa secara resmi"],["Nasionalisme","Semangat cinta tanah air dan bangsa"],["Jati Diri","Ciri khas seseorang atau bangsa yang membedakannya dari yang lain"]]},
+  {title:"Kebutuhan & Ekonomi",subj:"ekon",obj:"Membedakan kebutuhan dan keinginan, memahami produksi, distribusi, konsumsi, dan skala prioritas.",k:"Kantinan sekolah naik harga roti karena harga terigu mahal. Kamu harus pilih beli roti atau menabung untuk sepatu baru.",t:[["Kebutuhan","Segala sesuatu yang harus dipenuhi agar manusia hidup dan sejahtera"],["Keinginan","Hal yang diinginkan tetapi tidak urgent untuk kelangsungan hidup"],["Produksi","Kegiatan membuat atau menambah nilai barang dan jasa"],["Distribusi","Kegiatan menyalurkan barang dari produsen ke konsumen"],["Konsumsi","Kegiatan memakai atau menggunakan barang dan jasa"],["Pasar","Tempat bertemunya penjual dan pembeli bertransaksi"],["Harga","Nilai barang atau jasa yang dinyatakan dalam uang"],["Skala Prioritas","Urutan kebutuhan berdasarkan tingkat kepentingan"],["Uang","Alat tukar yang diterima umum dalam transaksi ekonomi"],["Koperasi","Badan usaha berdasarkan prinsip keahlianan dan kebersamaan"]]},
+  {title:"Sosialisasi & Interaksi",subj:"sos",obj:"Memahami proses sosialisasi, norma, nilai, peran, dan bentuk interaksi sosial.",k:"Siswa baru di kelas belajar aturan kantin dan bahasa teman agar dapat diajak bermain dan diakui kelompok.",t:[["Sosialisasi","Proses belajar nilai, norma, dan perilaku dalam masyarakat"],["Agen Sosialisasi","Pihak yang memengaruhi seseorang dalam sosialisasi, seperti keluarga dan sekolah"],["Norma","Aturan atau patokan perilaku yang berlaku dalam masyarakat"],["Nilai Sosial","Hal yang dianggap penting dan baik oleh masyarakat"],["Interaksi Sosial","Hubungan timbal balik antara individu dan kelompok"],["Lembaga Sosial","Sistem aturan dan kegiatan yang mengatur kehidupan bermasyarakat"],["Peran Sosial","Tindakan yang diharapkan sesuai status seseorang"],["Status Sosial","Kedudukan seseorang dalam struktur masyarakat"],["Kelompok Sosial","Kumpulan orang yang saling berinteraksi dan memiliki kesadaran bersama"],["Asosiatif","Bentuk interaksi sosial yang bersifat positif dan menguntungkan bersama"]]}
+ ];
+ if(c===8)return[
+  {title:"Geografis & SDA Indonesia",subj:"geo",obj:"Menganalisis letak geografis, iklim, potensi, dan pelestarian sumber daya alam Indonesia.",k:"Musim kemarau panjang di NAD. Petani beralih ke irigasi tetes untuk menghemat air dan tetap panen.",t:[["Letak Astronomis","Posisi wilayah berdasarkan garis lintang dan bujur"],["Letak Geografis","Posisi wilayah dibanding wilayah lain di sekitarnya"],["Iklim Tropis","Iklim di sekitar khatulistiwa dengan dua musim"],["Musim Hujan","Musim dengan curah hujan tinggi di Indonesia"],["Musim Kemarau","Musim dengan curah hujan sangat rendah"],["SDA Terbarukan","Sumber daya yang dapat diperbarui kembali, seperti matahari"],["SDA Tidak Terbarukan","Sumber daya jumlahnya terbatas, seperti minyak bumi"],["Biodiversitas","Keanekaragaman makhluk hidup di suatu wilayah"],["Bencana Alam","Peristiwa alam yang mengakibatkan kerugian, seperti banjir"],["Pelestarian","Upaya melindungi sumber daya alam agar tersedia di masa depan"]]},
+  {title:"Pergerakan Nasional",subj:"sej",obj:"Menceritakan pergerakan melawan penjajahan dan tumbuhnya semangat kebangsaan Indonesia.",k:"Kamu membuat proyek linimasa dari Budi Utomo sampai Proklamasi untuk tugas kelas sejarah.",t:[["Kolonialisme","Penguasaan bangsa lain untuk kepentingan ekonomi penjajah"],["Imperialisme","Usaha memperluas kekuasaan dan pengaruh ke wilayah lain"],["Pergerakan Nasional","Gerakan rakyat Indonesia menuntut kemerdekaan"],["Budi Utomo","Organisasi kebangkitan nasional pertama tahun 1908"],["Sumpah Pemuda","Ikrar pemuda tahun 1928 berbangsa, bertanah air, berbahasa Indonesia"],["Proklamasi","Pernyataan kemerdekaan Indonesia 17 Agustus 1945"],["Nasionalisme","Semangat cinta tanah air dan bangsa"],["Patriotisme","Semangat rela berkorban demi membela tanah air"],["Kolonial Belanda","Penjajah yang memerintah Indonesia selama berabad-abad"],["Perpustakaan Nasional","Institusi yang melestarikan dokumen sejarah bangsa"]]},
+  {title:"UMKM & Pemberdayaan",subj:"ekon",obj:"Mengenal UMKM, kearifan lokal, gotong royong, dan pemberdayaan masyarakat untuk kemandirian ekonomi.",k:"Kerajinan tas dari daun pandan di desa mulai dijual via TikTok Shop setelah pelatihan kemasan digital.",t:[["UMKM","Usaha Mikro, Kecil, dan Menengah milik masyarakat"],["Kearifan Lokal","Pengetahuan lokal yang bijak warisan leluhur"],["Gotong Royong","Kerja sama sukarela demi kepentingan bersama"],["Modal Sosial","Jaringan kepercayaan dan kerja sama dalam masyarakat"],["Pemasaran Digital","Promosi dan penjualan produk melalui platform digital"],["BUMDes","Badan usaha milik desa untuk mengembangkan ekonomi desa"],["Swadaya","Usaha mandiri dengan kemampuan sendiri"],["Kemandirian Ekonomi","Kemampuan memenuhi kebutuhan tanpa bergantung berlebihan"],["Pelatihan Keterampilan","Pembelajaran praktis agar masyarakat terampil"],["Wirausaha","Sikap dan kemampuan menciptakan usaha baru dan mengelolanya"]]},
+  {title:"Kemajemukan & Nasionalisme",subj:"sos",obj:"Memahami kemajemukan sosial budaya, toleransi, integrasi, dan jati diri bangsa.",k:"Di satu kelas ada siswa dari berbagai suku; mereka merayakan hari besar teman secara bergantian dengan rasa hormat.",t:[["Suku Bangsa","Kelompok dengan kesamaan asal, bahasa, dan budaya"],["Kemajemukan","Keadaan masyarakat yang terdiri atas berbagai kelompok dan budaya"],["Pluralisme","Paham yang menghargai keberadaan berbagai kelompok dalam masyarakat"],["Toleransi","Sikap menghargai perbedaan keyakinan dan budaya orang lain"],["Integrasi Sosial","Penyatuan berbagai kelompok menjadi satu kesatuan masyarakat"],["Konflik Sosial","Pertentangan antarindividu atau kelompok karena perbedaan kepentingan"],["Akulturasi","Perpaduan dua budaya tanpa menghilangkan budaya asal"],["Asimilasi","Pembauran dua budaya menjadi satu budaya baru"],["Nasionalisme","Semangat cinta tanah air dan bangsa"],["Jati Diri Bangsa","Ciri khas kepribadian bangsa yang membedakannya dari bangsa lain"]]}
+ ];
+ if(c===9)return[
+  {title:"Global & Benua",subj:"geo",obj:"Mengenal karakteristik benua, negara, dan letak strategis Indonesia dalam konteks dunia.",k:"Indonesia menjadi tuan rumah pertemuan ASEAN; para delegasi membahas perdagangan dan perdamaian kawasan.",t:[["Benua","Daratan yang sangat luas di permukaan bumi"],["Asia Tenggara","Kawasan di tenggara Asia yang terdiri atas beberapa negara"],["ASEAN","Perhimpunan negara Asia Tenggara untuk kerja sama kawasan"],["PBB","Organisasi internasional untuk perdamaian dan kerja sama dunia"],["Uni Eropa","Gabungan negara Eropa dalam kawasan ekonomi dan politik"],["Letak Strategis","Posisi wilayah yang menguntungkan bagi jalur perdagangan dunia"],["Ekspor","Penjualan barang dari dalam negeri ke luar negeri"],["Impor","Pembelian barang dari luar negeri ke dalam negeri"],["Devisa","Alat pembayaran luar negeri, seperti dolar AS"],["Kerja Sama Internasional","Hubungan antarnegara untuk mencapai tujuan bersama"]]},
+  {title:"Revolusi & Dunia Modern",subj:"sej",obj:"Memahami revolusi industri, kolonialisme modern, dan perkembangan sejarah dunia contemporary.",k:"Kamu membuat video TikTok tentang dampak revolusi industri terhadap pola kehidupan masyarakat di era digital sekarang.",t:[["Revolusi Industri","Perubahan besar dalam produksi menggunakan mesin pada abad 18-19"],["Kolonialisme Modern","Penguasaan ekonomi dan politik modern terhadap negara berkembang"],["Globalisasi","Menyatunya kehidupan dunia akibat kemajuan teknologi dan komunikasi"],["Digitalisasi","Perubahan kegiatan menjadi format digital"],["Urbanisasi","Perpindahan penduduk dari desa ke kota"],["Modernisasi","Proses menuju kehidupan yang lebih maju dengan ilmu pengetahuan"],["Westernisasi","Peniruan gaya hidup Barat secara berlebihan"],["Demokrasi","Sistem pemerintahan yang berasal dari rakyat"],["Hak Asasi Manusia","Hak dasar yang dimiliki setiap manusia sejak lahir"],["Pembaruan Sosial","Upaya memperbaiki sistem sosial yang dianggap tidak adil"]]},
+  {title:"Perdagangan & Ekonomi Kreatif",subj:"ekon",obj:"Memahami ekspor-impor, neraca perdagangan, hak cipta, dan semangat kewirausahaan generasi muda.",k:"Kreator muda menjual ilustrasi digital lewat media sosial; karyanya dilindungi hak cipta dan mendapatkan pembeli dari luar negeri.",t:[["Ekspor","Penjualan barang dari dalam negeri ke luar negeri"],["Impor","Pembelian barang dari luar negeri ke dalam negeri"],["Neraca Perdagangan","Selisih antara nilai ekspor dan impor suatu negara"],["Kurs","Nilai tukar mata uang satu negara terhadap mata uang lain"],["Tarif Impor","Pajak atas barang yang masuk dari luar negeri"],["Ekonomi Kreatif","Kegiatan ekonomi berbasis ide, kreativitas, dan pengetahuan"],["Hak Cipta","Hak eksklusif pencipta atas karyanya"],["Startup","Perusahaan rintisan berbasis teknologi dan inovasi"],["Konten Digital","Konten kreatif dalam format digital, seperti video dan game"],["Branding","Pembangunan citra dan identitas merek untuk usaha"]]},
+  {title:"Perubahan Sosial Budaya",subj:"sos",obj:"Menganalisis perubahan sosial budaya akibat modernisasi, globalisasi, dan digitalisasi.",k:"Anak desa belajar lewat video online dan belanja via marketplace, sementara adat istiadat lokal tetap dijaga oleh masyarakat.",t:[["Perubahan Sosial","Perubahan dalam struktur dan pola hidup masyarakat"],["Perubahan Budaya","Perubahan unsur budaya seiring waktu"],["Modernisasi","Proses menuju kehidupan yang lebih maju dengan ilmu dan teknologi"],["Globalisasi","Menyatunya kehidupan dunia akibat kemajuan teknologi dan komunikasi"],["Akulturasi","Perpaduan dua budaya tanpa menghilangkan budaya asal"],["Asimilasi","Pembauran dua budaya menjadi satu budaya baru"],["Urbanisasi","Perpindahan penduduk dari desa ke kota"],["Digitalisasi","Perubahan berbagai kegiatan ke format digital"],["Konsumerisme","Gaya hidup berlebihan dalam membeli barang"],["Kewargaan Digital","Sikap dan tanggung jawab berinteraksi di ruang digital"]]}
+ ];
+}
+function genBank(c){
+ return c.t.map((t,i)=>{
+  const others=c.t.filter((_,j)=>j!==i).sort(()=>.5-Math.random()).slice(0,3).map(x=>x[1]);
+  const opts=shuffle([t[1],...others]);
+  return{q:`Apa arti dari "${t[0]}" dalam bab ${c.title}? (Kasus: ${c.k})`,opts,exp:`${t[0]} adalah ${t[1]}. Contoh nyata: ${c.k}`,ans:opts.indexOf(t[1])};
+ });
+}
+function shuffle(a){return a.sort(()=>.5-Math.random());}
+
+/* ================= RENDER DASHBOARD ================= */
+function renderDash(){
+ theme(chap().theme||THEME.geo);
+ const c=chap();
+ $("#app").innerHTML=`
+ <div class="hero">
+  <div>
+   <div class="tag">${c.subj.toUpperCase()} • KELAS ${ST.cls}</div>
+   <h1>${c.icon||"📚"} ${esc(c.title)}</h1>
+   <p class="sub"><b>Tujuan:</b> ${esc(c.obj)}<br><b>Konteks nyata:</b> ${esc(c.k)}</p>
+   <div class="row" style="margin-top:14px"><button class="btn primary" onclick="sClk();openGameMenu()">▶ MULAI MISI</button></div>
+  </div>
+  <div class="mascot"><div class="ico" style="font-size:40px">${c.icon}</div><div style="font-weight:800;margin-top:8px">GURU PANDU</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Siap menemani misi pembelajaranmu</div></div>
+ </div>
+ <div style="margin-top:22px"><div style="font-weight:800;margin-bottom:8px;color:#fbbf24">PILIH JENIS GAME</div>
+  <div class="grid3">
+   ${Object.keys(GAMES).map(k=>`<button class="card" onclick="sClk();openGame('${k}')"><div class="ico">${GAMES[k].ico}</div><h3>${GAMES[k].nm}</h3><p>${GAMES[k].desc}</p><div class="mini">${done.has(key()+"-"+k)?"✅ Selesai":"⭕ Belum"}</div></button>`).join("")}
+  </div></div>
+ <div class="progressBar"><div style="width:${Math.min(100,Math.round(done.size/36*100))}%"></div></div>
+ <div class="row" style="justify-content:space-between"><span class="pill">Progres Misi: ${done.size}/36 bab-game</span></div>
+ <div class="footer">IPS Adventure 3D • Anthropic • Simpan data di browsermu (localStorage). Untuk log resmi, export JSON dari menu Guru.</div>
+ `;
+ window.scrollTo(0,0);
+}
+const GAMES={
+ quizshow:{nm:"Kuis Show",ico:"🎬",desc:"Tirai terbuka, pilih kotak, jawab soal, kumpulkan hadiah."},
+ spin:{nm:"Spin Wheels",ico:"🎡",desc":"Putar roda, soal mana yang keluar hari ini?"},
+ memory:{nm:"Memory Match",ico:"🃏",desc":"Cocokkan istilah dengan pengertiannya. Adu ingatan."},
+ escape:{nm:"Escape Room",ico:"🔐",desc":"Pecahkan 10 pintu berurutan untuk keluar dari ruangan misterius."},
+ adventure:{nm:"Adventure Quest",ico:"🗺️",desc":"5 level petualangan, nyawa terbatas, keputusan mempengaruhi akhir."},
+ mystery:{nm:"Mystery Box",ico:"🎁",desc":"12 kotak rahasia, isinya soal atau bonus poin kejutan."},
+ findmatch:{nm:"Find the Match",ico:"🧩",desc":"Pasangkan istilah ke pengertian. Cepat dan tepat."},
+ crossword:{nm:"Crossword",ico:"🔠",desc":"10 petunjuk silang. Klik, ketik, periksa jawaban."},
+ labelled:{nm:"Labelled Diagram",ico:"📌",desc":"Klik pin pada diagram, jawab soal yang muncul."}
+};
+
+/* ================= GAME SHELL ================= */
+function openGameMenu(){ST.game=null;renderDash();}
+function openGame(g){
+ sClk();ST.game=g;clearIntervals();
+ const c=chap();theme(THEME[c.subj]);
+ const b=bank();
+ const head=`<div class="gameHead"><div><div class="tag">${c.subj.toUpperCase()} • KELAS ${ST.cls}</div><h2 style="font-family:Fredoka;font-size:22px;margin:4px 0">${GAMES[g].ico} ${GAMES[g].nm}</h2><p class="sub">${esc(c.title)} — ${esc(c.obj)}</p></div><button class="btn ghost small" onclick="sClk();renderDash()">← Kembali</button></div>`;
+ $("#app").innerHTML=head+`<div id="arena"></div>`;
+ window.scrollTo(0,0);
+ GAMES_RENDER[g](b);
+ log("Mulai: "+GAMES[g].nm);
+}
+
+/* ================= QUIZ SHOW ================= */
+GAMES_RENDER={};
+GAMES_RENDER.quizshow=function(b){
+ let i=0,score=0,opened=new Set();
+ const arena=$("#arena");
+ arena.innerHTML=`<div class="curtainWrap"><div class="curtain l"></div><div class="curtain r"></div><div class="curtainMsg">Klik tirai untuk membuka misi</div></div><div class="boxes" id="boxes"></div><div class="qcard" id="qcard" style="display:none"></div>`;
+ const boxes=$("#boxes");boxes.innerHTML=b.map((_,ix)=>`<div class="box" id="bx${ix}" onclick="sClk();qsShow(${ix})">${ix+1}</div>`).join("");
+ window.qsShow=function(ix){
+  if(opened.has(ix))return;opened.add(ix);
+  $("#curtainWrap").classList.add("opened");sCurtain();
+  setTimeout(()=>{
+   document.querySelector(".curtainWrap").style.display="none";
+   showQ(ix);
+  },1300);
+ };
+ function showQ(ix){
+  const q=b[ix];
+  $("#qcard").style.display="block";
+  $("#qcard").innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">Soal ${ix+1}/10</span><span class="pill">⭐ ${score}</span></div>
+   <div class="qtext">${q.q}</div>
+   <div class="opts">${q.opts.map((o,j)=>`<button class="opt" onclick="sClk();ansQ(${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}</div>
+   <div class="feedback" id="fb"></div><div class="hint" id="ht"></div>
+   <div class="row"><button class="btn ghost small" onclick="this.nextElementSibling.classList.toggle('show');sClk()">💡 Petunjuk</button><div class="hint" style="flex:1;margin:0">${q.exp.split(". Contoh")[0]}.</div></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn primary small" id="nx" style="display:none" onclick="sClk();nextQ()">Berikutnya ➜</button></div>`;
+  window.ansQ=function(j){
+   const opts=$$(".opt");const ok=j===q.ans;opts.forEach((o,k)=>{o.disabled=true;if(k===q.ans)o.classList.add("ok");else if(k===j)o.classList.add("bad")});
+   const fb=$("#fb");fb.style.display="block";
+   if(ok){score+=10;sOk();conf();fb.className="feedback ok";fb.innerHTML="<b>🎉 Tepat banget, gacor!</b><br>"+q.exp;}
+   else{sBad();arena.classList.add("shake");setTimeout(()=>arena.classList.remove("shake"),400);fb.className="feedback no";fb.innerHTML="<b>Kurang tepat, yuk belajar lagi.</b><br>Jawaban: <b>"+esc(q.opts[q.ans])+"</b><br>"+q.exp;}
+   $("#nx").style.display="inline-block";
+  };
+  window.nextQ=function(){sClk();i++;if(i>=b.length){finish(score,b.length*10);}else{$("#qcard").style.display="none";showQ(i);}};
+ }
+ function finish(score,max){markDone();doneBox(score,max);}
+ function markDone(){done.add(key()+"-quizshow");save();log("Selesai: Kuis Show",score+"/"+max);}
+ function doneBox(score,max){
+  conf();if(score>=max*0.7)sOk();else sBad();
+  $("#modalCard").innerHTML=`<div class="big">🏆</div><h2 style="font-family:Fredoka">Hasil Kuis Show</h2><div class="big">${score}/${max}</div><p style="line-height:1.7;margin:12px 0">${score>=max*.7?"Kamu hebat, tingkat keanggotaan naik!":"Jangan nyerah, coba lagi untuk memperbaiki pemahaman."}</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="closeModal();openGame('quizshow')">Main Lagi</button><button class="btn ghost" onclick="closeModal();renderDash()">Menu</button></div>`;
+  $("#modal").classList.add("show");
+ }
+};
+
+/* ================= SPIN WHEEL ================= */
+GAMES_RENDER.spin=function(b){
+ let i=0,score=0,deg=0,used=new Set();
+ $("#arena").innerHTML=`<div class="wheelWrap"><div class="wheelOuter"><div class="wheel" id="wheel"></div><div class="pointer">▼</div><div class="hub" id="hub">PUTAR</div></div><div class="qcard" id="qcard" style="display:none;margin-top:18px"></div></div>`;
+ const wheel=$("#wheel");const hub=$("#hub");const qcard=$("#qcard");
+ function drawWheel(){
+  wheel.innerHTML="";const seg=360/b.length;b.forEach((_,ix)=>{
+   const a=ix*seg;const el=document.createElement("div");el.className="seg";el.style=`--a:${a}deg;--s:${seg}deg`;el.innerHTML=`<div class="segText">${ix+1}</div>`;wheel.appendChild(el);
+  });
+ }
+ drawWheel();
+ hub.onclick=()=>{sClk();sSpin();const extra=360*5+Math.floor(Math.random()*360);deg+=extra;wheel.style.transition="transform 4s cubic-bezier(.15,1.15,.3,1)";wheel.style.transform=`rotate(${deg}deg)`;hub.style.pointerEvents="none";setTimeout(()=>{
+  const raw=((360-(deg%360))%360);const ix=Math.floor(raw/(360/b.length));
+  if(used.has(ix)){hub.style.pointerEvents="auto";return;}
+  used.add(ix);showQ(ix);
+ },4100);};
+ function showQ(ix){
+  const q=b[ix];
+  qcard.style.display="block";
+  qcard.innerHTML=`<div class="qtext">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt" onclick="sClk();ansS(${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}</div><div class="feedback" id="fb"></div><div class="row"><button class="btn ghost small" onclick="this.nextElementSibling.classList.toggle('show');sClk()">💡 Petunjuk</button><div class="hint" style="flex:1;margin:0">${q.exp}</div></div><div class="row" style="justify-content:flex-end"><button class="btn primary small" id="nx" style="display:none" onclick="sClk();nextS()">Putar Lagi ➜</button></div>`;
+  window.ansS=function(j){const opts=$$(".opt");const ok=j===q.ans;opts.forEach((o,k)=>{o.disabled=true;if(k===q.ans)o.classList.add("ok");else if(k===j)o.classList.add("bad")});const fb=$("#fb");fb.style.display="block";if(ok){score+=10;sOk();conf();fb.className="feedback ok";fb.innerHTML="<b>🎯 Ace!</b><br>"+q.exp;}else{sBad();fb.className="feedback no";fb.innerHTML="<b>Salah.</b><br>Jawaban: "+esc(q.opts[q.ans])+"<br>"+q.exp;}$("#nx").style.display="inline-block";};
+  window.nextS=function(){sClk();i++;if(i>=b.length){finish(score,b.length*10);}else{qcard.style.display="none";hub.style.pointerEvents="auto";}};
+ }
+ function finish(score,max){markDone();doneBox(score,max);}
+ function markDone(){done.add(key()+"-spin");save();log("Selesai: Spin Wheels",score+"/"+max);}
+ function doneBox(score,max){conf();if(score>=max*.7)sOk();else sBad();$("#modalCard").innerHTML=`<div class="big">🎡</div><h2 style="font-family:Fredoka">Hasil Spin Wheels</h2><div class="big">${score}/${max}</div><p style="line-height:1.7;margin:12px 0">${score>=max*.7?"Roda keberadaanmu berputar baik!":"Coba putar lagi dan fokuskan ingatan."}</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="closeModal();openGame('spin')">Putar Lagi</button><button class="btn ghost" onclick="closeModal();renderDash()">Menu</button></div>`;$("#modal").classList.add("show");}
+};
+
+/* ================= MEMORY MATCH ================= */
+GAMES_RENDER.memory=function(b){
+ let cards=[],flipped=[],matched=0,steps=0,score=0,t=60,timer=null;
+ $("#arena").innerHTML=`<div class="topInfo"><div class="pill">⏱ <span id="mt">60</span></div><div class="pill">👣 <span id="ms">0</span></div><div class="pill">⭐ <span id="msc">0</span></div></div><div class="memGrid" id="memGrid"></div><div class="row" style="justify-content:flex-end"><button class="btn primary small" onclick="sClk();openGame('memory')">Ulangi</button></div>`;
+ const pairs=[...b,...b].map((x,i)=>{const t=x.q.replace(/^.*?\?/,"");return{id:i,txt:x.opts[x.ans],exp:x.exp,k:x.q}});
+ pairs.sort(()=>.5-Math.random());
+ const grid=$("#memGrid");grid.innerHTML=pairs.map((p,i)=>`<div class="mem" id="m${i}" onclick="sClk();flipM(${i})">${p.txt}</div>`).join("");
+ function flipM(ix){if(flipped.length===2||flipped.includes(ix)||document.getElementById("m"+ix).classList.contains("match"))return;flipped.push(ix);const el=document.getElementById("m"+ix);el.classList.add("flip");el.textContent=pairs[ix].txt;if(flipped.length===2){steps++;$("#ms").textContent=steps;setTimeout(checkM,600);}}
+ function checkM(){const [a,c]=flipped;if(pairs[a].txt===pairs[c].txt){document.getElementById("m"+a).classList.add("match");document.getElementById("m"+c).classList.add("match");matched++;score+=20;sOk();if(matched===b.length){clearInterval(timer);finish(score,b.length*20);}}else{setTimeout(()=>{document.getElementById("m"+a).classList.remove("flip");document.getElementById("m"+c).classList.remove("flip");document.getElementById("m"+a).textContent="";document.getElementById("m"+c).textContent="";},500);sBad();}flipped=[];}
+ timer=setInterval(()=>{t--;$("#mt").textContent=t;if(t<=0){clearInterval(timer);finish(score,b.length*20);}},1000);
+ function finish(score,max){markDone();doneBox(score,max);}
+ function markDone(){done.add(key()+"-memory");save();log("Selesai: Memory Match",score+"/"+max);}
+ function doneBox(score,max){conf();if(score>=max*.7)sOk();else sBad();$("#modalCard").innerHTML=`<div class="big">🃏</div><h2 style="font-family:Fredoka">Hasil Memory Match</h2><div class="big">${score}/${max}</div><p style="line-height:1.7;margin:12px 0">Langkah: ${steps}. ${score>=max*.7?"Ingatanmu sangat tajam!":"Latih lagi ingatan dengan mencoba sekali lagi."}</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="closeModal();openGame('memory')">Ulangi</button><button class="btn ghost" onclick="closeModal();renderDash()">Menu</button></div>`;$("#modal").classList.add("show");}
+};
+
+/* ================= ESCAPE ROOM ================= */
+GAMES_RENDER.escape=function(b){
+ let i=0,score=0;
+ $("#arena").innerHTML=`<div class="doorBar"><div class="prog" id="ep"><div class="fill"></div></div><div class="dnav"><span class="pill" id="edo">Pintu 1/10</span></div></div><div class="qcard" id="eqcard"></div>`;
+ function show(){
+  const q=b[i];
+  $("#eqcard").innerHTML=`<div style="display:flex;justify-content:space-between"><span class="pill">Pintu ${i+1}/10</span><span class="pill">⭐ ${score}</span></div><div class="qtext">Pintu ${i+1}: ${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt" onclick="sClk();ansE(${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}</div><div class="feedback" id="efb"></div><div class="hint" id="eht">${q.exp}</div><div class="row" style="justify-content:flex-end"><button class="btn ghost small" onclick="document.getElementById('eht').classList.toggle('show');sClk()">💡 Petunjuk</button><button class="btn primary small" id="en" style="display:none" onclick="sClk();nextE()">Pintu Berikutnya ➜</button></div>`;
+  $("#ep .fill").style.width=(i/10*100)+"%";$("#edo").textContent=`Pintu ${i+1}/10`;
+ }
+ window.ansE=function(j){const opts=$$(".opt");const ok=j===q.ans;opts.forEach((o,k)=>{o.disabled=true;if(k===q.ans)o.classList.add("ok");else if(k===j)o.classList.add("bad")});const fb=$("#efb");fb.style.display="block";if(ok){score+=10;sOk();conf();fb.className="feedback ok";fb.innerHTML="<b>🔓 Pintu terbuka!</b><br>"+q.exp;}else{sBad();fb.className="feedback no";fb.innerHTML="<b>Kunci tidak cocok.</b><br>"+esc(q.opts[q.ans])+"<br>"+q.exp;}$("#en").style.display="inline-block";};
+ window.nextE=function(){sClk();i++;if(i>=b.length){finish(score,b.length*10);}else{show();}};
+ function finish(score,max){markDone();doneBox(score,max);}
+ function markDone(){done.add(key()+"-escape");save();log("Selesai: Escape Room",score+"/"+max);}
+ function doneBox(score,max){conf();if(score>=max*.7)sOk();else sBad();$("#modalCard").innerHTML=`<div class="big">🚪</div><h2 style="font-family:Fredoka">Escape Selesai</h2><div class="big">${score}/${max}</div><p style="line-height:1.7;margin:12px 0">${score>=max*.7?"Kamu berhasil melarikan diri dengan pengetahuan yang kuat!":"Pintu terakhir masih tersandung. Coba lagi."}</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="closeModal();openGame('escape')">Ulangi</button><button class="btn ghost" onclick="closeModal();renderDash()">Menu</button></div>`;$("#modal").classList.add("show");}
+ show();
+};
+
+/* ================= ADVENTURE QUEST ================= */
+GAMES_RENDER.adventure=function(b){
+ let lvl=0,life=3,score=0,qIdx=0;
+ const lvls=[{story:"Kamu terbangun di hutan Nusantara. Seekor garuda mengajakmu cari harta karun pengetahuan."},{story:"Di tepi pantai, sebuah perahu kuno menunggu. Siapa yang akan berlayar bersama?"},{story:"Gunung berapi mulai gemetar. Kamu harus memilih jalur aman ke puncak."},{story:"Di kota lalu, neon melamun. Seekor robot mengajakmu menyelesaikan kode kuno."},{story:"Di akhir langit, gerbang emas muncul. Siapkah kamu menjadi Legenda Nusantara?"}];
+ $("#arena").innerHTML=`<div class="aqTop"><div class="pill">❤️ <span id="al">${life}</span></div><div class="pill">🗺️ <span id>Lvl <span id="av">1</span>/5</span></div><div class="pill">⭐ <span id="asc">0</span></div></div><div class="map" id="amap"></div><div class="qcard" id="aqcard" style="display:none"></div>`;
+ const amap=$("#amap");amap.innerHTML=lvls.map((_,ix)=>`<div class="node"><div class="nodeC" id="n${ix}">${ix+1}</div><div style="font-size:11px;color:var(--muted);margin-top:4px">L${ix+1}</div></div>`).join("");
+ function showLvl(){
+  if(lvl>=lvls.length){finish(score,100);return;}
+  $("#av").textContent=lvl+1;$("#al").textContent=life;$("#asc").textContent=score;qIdx=0;
+  $("#aqcard").style.display="block";
+  $("#aqcard").innerHTML=`<div class="qtext">${lvls[lvl].story}</div><div class="opts"><button class="opt" onclick="sClk();startLvlQ()">Mulai Level ${lvl+1}</button></div>`;
+ }
+ function startLvlQ(){
+  const sec=b.slice(lvl*2,lvl*2+2);
+  const q=sec[qIdx];
+  $("#aqcard").innerHTML=`<div class="qtext">Level ${lvl+1} — ${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt" onclick="sClk();ansA(${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}</div><div class="feedback" id="afb"></div><div class="hint" id="aht">${q.exp}</div><div class="row" style="justify-content:flex-end"><button class="btn ghost small" onclick="document.getElementById('aht').classList.toggle('show');sClk()">💡 Petunjuk</button><button class="btn primary small" id="an" style="display:none" onclick="sClk();nextA()">Lanjut ➜</button></div>`;
+ }
+ window.ansA=function(j){const opts=$$(".opt");const ok=j===q.ans;opts.forEach((o,k)=>{o.disabled=true;if(k===q.ans)o.classList.add("ok");else if(k===j)o.classList.add("bad")});const fb=$("#afb");fb.style.display="block";if(ok){score+=10;sOk();conf();fb.className="feedback ok";fb.innerHTML="<b>✅ Item didapat!</b><br>"+q.exp;}else{life--;sBad();fb.className="feedback no";fb.innerHTML="<b>❤️ Nyawa berkurang.</b><br>"+esc(q.opts[q.ans])+"<br>"+q.exp;}$("#an").style.display="inline-block";$("#al").textContent=life;};
+ window.nextA=function(){sClk();qIdx++;if(qIdx>=2){lvl++;document.getElementById("n"+(lvl-1)).classList.add("done");if(life<=0||lvl>=lvls.length){finish(score,100);}else{showLvl();}}else{startLvlQ();}};
+ function finish(score,max){markDone();doneBox(score,max);}
+ function markDone(){done.add(key()+"-adventure");save();log("Selesai: Adventure Quest",score+"/"+max);}
+ function doneBox(score,max){conf();if(score>=max*.7)sOk();else sBad();$("#modalCard").innerHTML=`<div class="big">🗺️</div><h2 style="font-family:Fredoka">Akhir Petualangan</h2><div class="big">${score}/${max}</div><p style="line-height:1.7;margin:12px 0">${score>=max*.7?"Legenda Nusantara telah lahir!":"Petualangan belum selesai. Kumpulkan nyawa dan coba lagi."}</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="closeModal();openGame('adventure')">Mulai Ulang</button><button class="btn ghost" onclick="closeModal();renderDash()">Menu</button></div>`;$("#modal").classList.add("show");}
+ showLvl();
+};
+
+/* ================= MYSTERY BOX ================= */
+GAMES_RENDER.mystery=function(b){
+ let i=0,score=0,opened=new Set();
+ $("#arena").innerHTML=`<div class="pill">🎁 Kotak dibuka: <span id="mbc">0</span>/12</div><div class="myst" id="myst"></div><div class="qcard" id="mqcard" style="display:none;margin-top:16px"></div>`;
+ const myst=$("#myst");myst.innerHTML=Array.from({length:12},(_,ix)=>`<div class="mbox" id="mb${ix}" onclick="sClk();openMB(${ix})">❓</div>`).join("");
+ window.openMB=function(ix){if(opened.has(ix))return;opened.add(ix);const el=document.getElementById("mb"+ix);const r=Math.random();if(r<0.25){el.classList.add("done");el.textContent="⭐";score+=25;sOk();conf();$("#mbc").textContent=opened.size;if(opened.size===12){finish(score,12*25);}}else{showQ(ix);}};
+ function showQ(ix){const q=b[i%b.length];const mq=$("#mqcard");mq.style.display="block";mq.innerHTML=`<div class="qtext">Kotak ${ix+1}: ${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt" onclick="sClk();ansM(${j})">${"ABCD"[j]}. ${esc(o)}</button>`).join("")}</div><div class="feedback" id="mfb"></div><div class="row" style="justify-content:flex-end"><button class="btn primary small" id="mn" style="display:none" onclick="sClk();nextM()">Buka Kotak Lain ➜</button></div>`;window.ansM=function(j){const opts=$$(".opt");const ok=j===q.ans;opts.forEach((o,k)=>{o.disabled=true;if(k===q.ans)o.classList.add("ok");else if(k===j)o.classList.add("bad")});const fb=$("#mfb");fb.style.display="block";if(ok){score+=10;sOk();conf();fb.className="feedback ok";fb.innerHTML="<b>🎉 Hadiah didapat!</b><br>"+q.exp;}else{sBad();fb.className="feedback no";fb.innerHTML="<b>Kotak kosong.</b><br>"+esc(q.opts[q.ans])+"<br>"+q.exp;}$("#mn").style.display="inline-block";};window.nextM=function(){sClk();i++;mq.style.display="none";};}
+ function finish(score,max){markDone();doneBox(score,max);}
+ function markDone(){done.add(key()+"-mystery");save();log("Selesai: Mystery Box",score+"/"+max);}
+ function doneBox(score,max){conf();if(score>=max*.7)sOk();else sBad();$("#modalCard").innerHTML=`<div class="big">🎁</div><h2 style="font-family:Fredoka">Hasil Mystery Box</h2><div class="big">${score}/${max}</div><p style="line-height:1.7;margin:12px 0">${score>=max*.7?"Kotak penuh harta karun pengetahuan!":"Masih ada kotak yang belum terbuka. Coba lagi."}</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="closeModal();openGame('mystery')">Buka L
